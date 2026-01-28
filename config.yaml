@@ -1,0 +1,44 @@
+# 项目配置文件
+project:
+  name: "deep-learning"
+  description: "深度学习实验项目"
+
+# 数据集配置
+dataset:
+  name: "MNIST"  # 可选: "MNIST", "FashionMNIST"
+  data_dir: "./DATA"
+  train_split: 55000
+  val_split: 5000
+  batch_size: 256
+  num_workers: 0
+
+# 模型配置
+model:
+  name: "ConvNet"  # MNIST可选: "ConvNet"; FashionMNIST可选: "Resnet18", "Resnet34", "Resnet50", "Resnet101", "Resnet152"
+  num_classes: 10
+  pretrained: true
+
+# 训练配置
+training:
+  num_epochs: 10
+  learning_rate: 0.0001
+  optimizer: "Adam"
+  weight_decay: 0.0
+  seed: 42
+  # 早停配置
+  early_stopping:
+    enabled: true
+    patience: 3
+    monitor_metric: "val/accuracy"
+    mode: "max"  # "max" for accuracy, "min" for loss
+
+# 实验跟踪配置
+experiment:
+  project_name: "MNIST-example"
+  experiment_name: "PlainCNN"
+  log_dir: "./logs"
+  mode: "local"
+
+# 设备配置
+device:
+  auto_detect: true  # 自动检测最佳设备

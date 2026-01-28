@@ -1,0 +1,7 @@
+logs
+.Ds_Store
+.vscode
+__pycache__/
+*.pyc
+dataset/
+checkpoint/
